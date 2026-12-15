@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="90" viewBox="0 0 900 90" role="img">
+
+  <defs>
+    <linearGradient id="bg-hagentic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#151a33"/>
+    </linearGradient>
+    <filter id="soft-hagentic" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="54"/>
+    </filter>
+    <!-- frosted + liquid refraction for what sits behind the glass -->
+    <filter id="frost-hagentic" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" values="0.008 0.012;0.011 0.009;0.008 0.012" dur="14s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+    <filter id="ts-hagentic" x="-5%" y="-30%" width="110%" height="160%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0b1020" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="card-hagentic"><rect x="10" y="10" width="880" height="70" rx="35"/></clipPath>
+    <linearGradient id="rim-hagentic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0.15"/>
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="sheen-hagentic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.32"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="glint-hagentic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="90" rx="43" fill="url(#bg-hagentic)"/>
+  <g filter="url(#soft-hagentic)"><g id="blobs-hagentic"><circle cx="162" cy="27" r="135" fill="#22c55e" opacity="0.7"><animateTransform attributeName="transform" type="translate" values="0 0; 40 30; 0 0" dur="18s" repeatCount="indefinite"/></circle><circle cx="648" cy="22" r="119" fill="#3b82f6" opacity="0.7"><animateTransform attributeName="transform" type="translate" values="0 0; -50 35; 0 0" dur="21s" repeatCount="indefinite"/></circle><circle cx="450" cy="76" r="150" fill="#ec4899" opacity="0.7"><animateTransform attributeName="transform" type="translate" values="0 0; 35 -40; 0 0" dur="24s" repeatCount="indefinite"/></circle><circle cx="828" cy="72" r="103" fill="#f59e0b" opacity="0.7"><animateTransform attributeName="transform" type="translate" values="0 0; -30 -25; 0 0" dur="27s" repeatCount="indefinite"/></circle></g></g>
+  <!-- the glass pane: a refracted, frosted copy of the background, clipped to the card -->
+  <g clip-path="url(#card-hagentic)">
+    <g filter="url(#frost-hagentic)"><use href="#blobs-hagentic"/></g>
+    <rect x="10" y="10" width="880" height="70" fill="#0b1020" opacity="0.28"/>
+    <rect x="10" y="10" width="880" height="70" fill="#ffffff" opacity="0.06"/>
+    <rect x="10" y="10" width="880" height="38" fill="url(#sheen-hagentic)"/>
+    <rect x="-342" y="10" width="220" height="70" fill="url(#glint-hagentic)" transform="skewX(-20)">
+      <animate attributeName="x" values="-342;1154" dur="7s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="10.75" y="10.75" width="878.5" height="68.5" rx="35" fill="none" stroke="url(#rim-hagentic)" stroke-width="1.5"/>
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" filter="url(#ts-hagentic)"><text x="450" y="55" font-size="26" font-weight="600" fill="#fff" text-anchor="middle" letter-spacing="2">Agentic AI lab</text></g>
+</svg>
